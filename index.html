@@ -1,0 +1,53 @@
+<<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="author"
+          content="Meron Woldekiros">
+
+    <title>Bear Ninja Hunter</title>
+</head>
+
+<body>
+
+    <h1>Bear Ninja Hunter</h1>
+
+    <p id="gameResults"></p>
+
+    <script type="text/javascript">
+
+        // Ask player to enter their name
+        let playerName =
+        prompt("Welcome! Please enter your name:");
+
+        // Greet the player
+        alert(`Hello ${playerName}! Let\'s play Bear Ninja Hunter!`);
+
+        // Ask player to choose Bear, Ninja, or Hunter
+        let playerChoice =
+        prompt("Choose Bear, Ninja, or Hunter:");
+
+        // Hardcoded computer choice
+        const computerChoice = "Bear";
+
+        // Create game message
+        let gameMessage =
+        `${playerName} chose ${playerChoice}. The computer chose ${computerChoice}.`;
+
+        // Display results on webpage
+        document.getElementById("gameResults").innerHTML =
+        gameMessage;
+
+        // Display results in console
+        console.log(gameMessage);
+
+    </script>
+
+</body>
+
+</html>
