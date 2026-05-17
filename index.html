@@ -1,16 +1,18 @@
-<<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 
 <head>
+
     <meta charset="UTF-8">
 
     <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
+        content="width=device-width, initial-scale=1.0">
 
     <meta name="author"
-          content="Meron Woldekiros">
+        content="Meron Woldekiros">
 
     <title>Bear Ninja Hunter</title>
+
 </head>
 
 <body>
@@ -19,31 +21,99 @@
 
     <p id="gameResults"></p>
 
-    <script type="text/javascript">
+    <script>
 
-        // Ask player to enter their name
+        // Ask player for name
         let playerName =
-        prompt("Welcome! Please enter your name:");
+            prompt("Welcome! Please enter your name!");
 
-        // Greet the player
-        alert(`Hello ${playerName}! Let\'s play Bear Ninja Hunter!`);
+        // Greet player
+        alert(`Hello ${playerName}! Let's play Bear Ninja Hunter!`);
 
-        // Ask player to choose Bear, Ninja, or Hunter
+        // Ask player for choice
         let playerChoice =
-        prompt("Choose Bear, Ninja, or Hunter:");
+            prompt("Who are you: Bear, Ninja, or Hunter?");
 
-        // Hardcoded computer choice
-        const computerChoice = "Bear";
+        // Hard coded computer choice
+        let computerChoice = "Bear";
 
-        // Create game message
+        // Winner message variable
+        let winner = "";
+
+        // Determine winner
+        if (playerChoice === "Bear" && computerChoice === "Bear") {
+
+            winner = "It's a tie!";
+
+        } else if (playerChoice === "Bear" && computerChoice === "Ninja") {
+
+            winner = "Bear beats Ninja! You win!";
+
+        } else if (playerChoice === "Bear" && computerChoice === "Hunter") {
+
+            winner = "Hunter beats Bear! Computer wins!";
+
+        } else if (playerChoice === "Ninja" && computerChoice === "Bear") {
+
+            winner = "Bear beats Ninja! Computer wins!";
+
+        } else if (playerChoice === "Ninja" && computerChoice === "Ninja") {
+
+            winner = "It's a tie!";
+
+        } else if (playerChoice === "Ninja" && computerChoice === "Hunter") {
+
+            winner = "Ninja beats Hunter! You win!";
+
+        } else if (playerChoice === "Hunter" && computerChoice === "Bear") {
+
+            winner = "Hunter beats Bear! You win!";
+
+        } else if (playerChoice === "Hunter" && computerChoice === "Ninja") {
+
+            winner = "Ninja beats Hunter! Computer wins!";
+
+        } else if (playerChoice === "Hunter" && computerChoice === "Hunter") {
+
+            winner = "It's a tie!";
+
+        } else {
+
+            winner = "Invalid choice.";
+
+        }
+
+        // Switch statement
+        switch (playerChoice) {
+
+            case "Bear":
+                console.log("Player chose Bear");
+                break;
+
+            case "Ninja":
+                console.log("Player chose Ninja");
+                break;
+
+            case "Hunter":
+                console.log("Player chose Hunter");
+                break;
+
+            default:
+                console.log("Unknown choice");
+
+        }
+
+        // Final game message
         let gameMessage =
-        `${playerName} chose ${playerChoice}. The computer chose ${computerChoice}.`;
+            playerName + " chose " + playerChoice + ".<br>" +
+            "The computer chose " + computerChoice + ".<br>" +
+            winner;
 
-        // Display results on webpage
+        // Display on webpage
         document.getElementById("gameResults").innerHTML =
-        gameMessage;
+            gameMessage;
 
-        // Display results in console
+        // Display in console
         console.log(gameMessage);
 
     </script>
